@@ -1,0 +1,5 @@
+/target/
+/mesh-data/
+*.sqlite*
+*.key
+.env

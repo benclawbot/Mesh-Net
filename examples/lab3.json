@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "scenario": {
+    "cpus": 1,
+    "gpus": 2,
+    "cold": 0,
+    "mbps": 80,
+    "remaining_mib": 32768,
+    "trusted": false
+  },
+  "jobs": [
+    {
+      "arrival_s": 0,
+      "rows": 100000,
+      "objective_s": 2000
+    }
+  ],
+  "outages": []
+}
