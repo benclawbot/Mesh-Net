@@ -14,3 +14,6 @@ tempfile.workspace = true
 [[bin]]
 name = "mesh-net"
 path = "src/main.rs"
+
+[features]
+fault-injection = ["mesh-local/fault-injection"]

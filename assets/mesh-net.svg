@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 270" role="img" aria-labelledby="title desc">
+<title id="title">Mesh-Net • private compute lab</title><desc id="desc">A local worker, a small set of eligible peers, and a verified result.</desc>
+<rect width="1200" height="270" rx="16" fill="#111d32"/>
+<g font-family="system-ui, sans-serif"><text x="54" y="68" fill="#ffb861" letter-spacing="4" font-size="18">PRIVATE COMPUTE LAB / 01</text>
+<text x="50" y="158" fill="#f3f6fc" font-weight="700" font-size="84">Mesh-Net</text>
+<text x="54" y="213" fill="#b6c7dc" font-size="26">One machine, or several? Measure first.</text></g>
+<g fill="none" stroke="#6989ac" stroke-width="3"><path d="M705 139L850 60 997 139 850 213 705 139 997 139M850 60V213M997 139H1104"/></g>
+<g fill="#9fe5ec" stroke="#111d32" stroke-width="6"><circle cx="705" cy="139" r="16"/><circle cx="850" cy="60" r="16"/><circle cx="850" cy="213" r="16"/><circle cx="997" cy="139" r="16"/></g><circle cx="1104" cy="139" r="26" fill="#ffb861"/><path d="m1091 139 9 9 18-20" fill="none" stroke="#111d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
