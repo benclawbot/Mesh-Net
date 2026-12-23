@@ -1,4 +1,4 @@
-![Mesh-Net: verified compute, one machine at a time](assets/mesh-net.svg)
+![Mesh-Net — a private lab for shared compute: compare, replay, verify](assets/mesh-net-hero.webp)
 
 # Mesh-Net
 
