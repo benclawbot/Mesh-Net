@@ -17,3 +17,9 @@ jobs:
       - run: cargo test --locked --workspace --features fault-injection
       - run: cargo run --locked -- plan lab3
       - run: cargo run --locked -- replay examples/lab3.json
+      - name: Verify roadmap, links and original plan digests
+        run: python3 tools/check_plan.py
+      - name: Reproduce reviewed v2.1 model, controls, oracle and trial scorer
+        run: python3 docs/plan/v2.1/run-checks.py
+      - name: Compare implemented planner to every reviewed scenario
+        run: python3 tools/compare_reference.py

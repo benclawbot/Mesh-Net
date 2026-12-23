@@ -8,15 +8,23 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 arg = argparse.ArgumentParser()
-arg.add_argument("archive", type=Path)
+arg.add_argument("archive", nargs="?", type=Path,
+                 help="optional original v2.1 ZIP; defaults to the in-repository saved results")
 arg.add_argument("--binary", type=Path, default=Path("target/debug/mesh-net"))
 args = arg.parse_args()
 binary = args.binary.resolve(strict=True)
-with ZipFile(args.archive) as z:
-    member = z.getinfo("Resource-Mesh-v2.1/model/scenarios.json")
-    if member.file_size > 1_000_000:
+if args.archive is None:
+    source = Path(__file__).resolve().parents[1] / "docs/plan/v2.1/model/scenarios.json"
+    if source.stat().st_size > 1_000_000:
         raise ValueError("Oversized reference")
-    cases = json.loads(z.read(member))["cases"]
+    raw = source.read_bytes()
+else:
+    with ZipFile(args.archive) as z:
+        member = z.getinfo("Resource-Mesh-v2.1/model/scenarios.json")
+        if member.file_size > 1_000_000:
+            raise ValueError("Oversized reference")
+        raw = z.read(member)
+cases = json.loads(raw)["cases"]
 
 mapping = dict(rows="rows", trusted="trusted", margin="margin_pct", remainingMiB="remaining_mib",
                cpus="cpus", gpus="gpus", cold="cold", mbps="mbps", modelMB="model_mb",

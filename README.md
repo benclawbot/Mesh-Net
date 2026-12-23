@@ -4,6 +4,8 @@
 
 Mesh-Net is a Rust feasibility build for **private, consent-based resource sharing**. Its first question is deliberately small: *for this batch, does borrowing another machine beat the best eligible single host?* It can compare choices, replay a synthetic fleet, and run an exact integer fixture on **one Linux x86-64 machine**. It cannot send work to other computers yet.
 
+**Planning the next build?** [Start with the roadmap](ROADMAP.md) for the next three tasks, the current status of every slice and the acceptance evidence each one needs. The [complete reviewed v2.1 plan](docs/plan/v2.1/README.md), [offline calculator](docs/plan/v2.1/Resource-Mesh-Calculator-v2.1.html) and [live-gate ledger](docs/roadmap/gate-ledger.csv) are included here. No separate download is required to run the reference checks after cloning.
+
 | Working entry point | What it does today |
 |---|---|
 | `plan` | Ranks trusted direct, checked local, single peer, and bounded peer subsets under the reviewed v2.1 assumptions. No data upload. |
@@ -53,11 +55,16 @@ cargo test --workspace --locked --features fault-injection
 python3 tools/replay_cohort.py --binary target/debug/mesh-net --seed-start 100 --count 30 --output cohort.jsonl
 ```
 
-The test-only build can deliberately stop at five durable boundaries. Do not enable that feature in ordinary builds. To independently compare the planner with a local copy of the reviewed v2.1 package:
+The test-only build can deliberately stop at five durable boundaries. Do not enable that feature in ordinary builds. From a clean clone, verify the plan links and digests, run the original v2.1 model/controls/fixture/trial-scorer checks (Python 3.10+, Node.js 18+), then compare the Rust planner with the included scenario data:
 
 ```sh
-python3 tools/compare_reference.py /path/to/Resource-Mesh-v2.1.zip
+python3 tools/check_plan.py
+python3 docs/plan/v2.1/run-checks.py
+cargo build --locked
+python3 tools/compare_reference.py
 ```
+
+The comparison still accepts an optional path to the original v2.1 ZIP. The [provenance record](docs/plan/v2.1/Provenance.md) identifies both editions and their checksums.
 
 [Implementation and contracts](docs/architecture.md) · [Tests and release gates](docs/evidence.md) · [Security boundaries](SECURITY.md)
 

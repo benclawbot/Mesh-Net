@@ -1,0 +1,1 @@
+trial,cell,session,block,profile,environment_hash,build_hash,input_hash,quality_hash,expected_rows,deadline_s,arm,status,elapsed_s,interruption_to_start_s,hard_breaches,verified_rows,transfer_bytes,worker_s,check_s,energy_wh,energy_source,cost_chf,notes

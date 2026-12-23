@@ -1,0 +1,30 @@
+Resource Mesh 2.1 | design checks only
+Python 3.12.16 | Node.js v24.24.0
+Recomputed default scenario output matches the archived JSON.
+
+model/check-model.py
+1997 arithmetic checks passed across 20 placement cases, 13 fleet sizes and 6 detection cases.
+Scope: deterministic model output only. No pilot, network or hardware measurements.
+
+model/check-boundaries.js
+30 boundary and embedding checks passed. HTML and CLI use the same model.
+
+model/check-controls.js
+10 presets and JSON Blob round trips passed, plus invalid input, no peers, reset and margin controls. Rendering and actual browser downloads are outside this unit test.
+
+evidence/check-transitions.py
+3120 abstract states, 78000 state/event pairs, 64 overlap states, 224 cancelled states with residual work. 14 witness traces passed.
+Every running bit clears on its own expiry event. Time must advance and local termination must work. No real clocks, persistence, distribution or liveness proof.
+
+evidence/fixture.py
+10,003 ordered pairs, sum and SHA-256 matched. Three corruptions rejected, including a sum-preserving swap.
+297261257 281d8274ca8edd959eb8070cf03159bc03d16b9349af8d485975d277d7f2178d
+
+evidence/check-scorer.py
+34 synthetic scorer regressions passed. Late comparison retained, candidate misses held, arbitrary cell sizes and session clustering checked.
+
+evidence/check-trial-budget.py
+LAB3 and LAB5 time and traffic budgets reproduced. Three timed arms, 90 runs, 18 GB.
+Two synthetic CSV runs passed. Thirty late local results allow delivery. One late candidate blocks it.
+
+No browser rendering, live platform, network, security, physical pilot or production release test is represented by these checks.

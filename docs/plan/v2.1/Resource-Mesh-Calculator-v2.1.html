@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resource Mesh • Placement calculator</title>
+<style>
+:root{--paper:#f1f4f6;--ink:#11263d;--line:#d9e1e5;--muted:#4d6476;--teal:#006b63;--sea:#1ad1ae;--bronze:#9c471a;--blue:#2354b4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.47 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#10273e;color:white;padding:31px 0 29px}main,.inside{max-width:1200px;margin:auto;padding:0 24px}.mast{display:flex;justify-content:space-between;align-items:center;gap:12px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase}header .eyebrow{color:#81e3cb}h1{font-size:clamp(33px,5vw,52px);letter-spacing:-1.7px;line-height:1.1;margin:18px 0 8px}h2{font-size:23px;margin:0 0 10px;letter-spacing:-.65px;line-height:1.18}p{margin:5px 0 12px}header p{color:#cfdee9;margin:0;max-width:780px}
+button,input,select{font:inherit}button,select{cursor:pointer}button{padding:9px 14px;border:1px solid #c2cdd6;color:var(--ink);background:#fff;font-weight:650;border-radius:8px;font-size:14px}button:hover{background:#ddf7ef}button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ec982e;outline-offset:3px}#reset{color:white;border-color:#7795ab;background:none}#reset:hover{background:#235074}.cases{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0}
+.grid{display:grid;grid-template-columns:minmax(270px,315px) minmax(0,1fr);gap:18px;align-items:start}
+section,aside{border:1px solid var(--line);border-radius:13px;background:white;padding:23px}section+section{margin-top:16px}aside{padding:20px}.note,small{color:var(--muted);font-size:13.5px}.note:last-child{margin-bottom:0}.label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;font-size:14px}select{padding:7px 2px}input,select{border:1px solid #b8c7d2;background:#f6fafb;color:#1145a7;border-radius:6px;padding:7px 5px;text-align:right;font-weight:650;width:100px;min-width:0}input:invalid{background:#fff0df;border-color:#c26526}summary{font-weight:700;cursor:pointer;line-height:1.3;padding:14px 0}details{border-top:1px solid var(--line);margin-top:12px}details p{font-size:14px;color:var(--muted)}.stat{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px;padding:4px 0 17px;border-bottom:1px solid var(--line)}.stat b{display:block;font-size:clamp(20px,2.4vw,29px);line-height:1.25;letter-spacing:-.8px;margin:4px 0;color:var(--teal)}.stat span{display:block;color:var(--muted);font-size:13px}.call{padding:12px 15px;border-left:3px solid var(--teal);background:#ebf8f5;color:#154b46;margin:16px 0;font-size:14px}#error{color:#91380a;background:#fff0dc;border-left:4px solid #bf5e20;padding:12px;margin-bottom:12px}.barrow{margin-top:16px}.barlabel{display:flex;justify-content:space-between;gap:10px;font-size:14px}.barlabel b{white-space:nowrap}.meter{width:100%;height:13px;border-radius:3px;overflow:hidden;background:#edf1f4;display:flex;margin-top:5px}.meter i{height:100%}.legend{display:flex;gap:5px 15px;flex-wrap:wrap;margin-top:20px;font-size:13px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}.scroll{overflow:auto}table{border-collapse:collapse;text-align:right;width:100%;font-size:13px;white-space:nowrap}td,th{padding:9px 9px;border-bottom:1px solid var(--line)}th{background:#eff3f6}td:first-child,th:first-child{text-align:left}tr.winner{color:var(--teal);font-weight:700;background:#eefaf8}.mini{display:grid;grid-template-columns:1fr 1fr;gap:25px}.mini .stat{grid-template-columns:1fr;border-bottom:0}.mini .stat b{font-size:22px}.hide{display:none!important}.barlabel span,.stat div,.label{min-width:0;overflow-wrap:anywhere}.stat b{overflow-wrap:anywhere}#trusted{width:108px}footer{color:var(--muted);margin:20px 0;padding:2px;font-size:13px}#download{margin-top:14px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}aside{padding:18px}#mainfields{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.label{font-size:14px}section{padding:18px}.mini{gap:18px}main,.inside{padding:0 16px}header{padding:22px 0}.cases{margin:14px 0}button{font-size:13px;padding:8px 10px}#controls{margin-bottom:2px}aside summary{padding:10px 0}}
+@media(max-width:560px){#mainfields,.mini{grid-template-columns:1fr}.stat{grid-template-columns:1fr 1fr}.stat>div:first-child{grid-column:1/-1}.stat b{font-size:24px}.barlabel{font-size:13px}section{padding:17px 14px}.grid{gap:12px}h2{font-size:21px}details{margin-top:6px}.mini{gap:8px}.eyebrow{font-size:11px;letter-spacing:1.1px}}
+.grid>*{min-width:0} .scroll{max-width:100%} @media(max-width:850px){.grid{grid-template-columns:minmax(0,1fr)}.stat{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}} @media(max-width:560px){.stat{grid-template-columns:repeat(2,minmax(0,1fr))}} @media print{.cases,#reset,#download{display:none}.grid{display:block}section,aside{break-inside:avoid;margin-top:12px}body{background:white}*{print-color-adjust:exact}}
+</style></head><body>
+<header><div class="inside"><div class="mast"><div class="eyebrow">Resource Mesh &nbsp; / &nbsp; 2.1 &nbsp; • &nbsp; Scenario model</div><button id="reset">Reset</button></div><h1>How many peers help?</h1><p>Compare trusted execution, an independently checked CPU and every subset of approved peers. These are lab scenarios. This offline calculator does not contact devices or run benchmarks.</p></div></header>
+<main><nav aria-label="Load a scenario" class="cases" id="presets"></nav>
+<div class="grid"><aside><h2>Job assumptions</h2><p class="note">Lab presets assume explicit owner opt-in. Normal sharing starts off. 80 Mbps equals 10 MB/s.</p>
+<label class="label" for="trusted">Trusted output alone<select id="trusted"><option value="1">Allowed</option><option value="0">Excluded</option></select></label><p class="note">Only allow this if a trusted reference run satisfies the job without an independent audit.</p><div id="mainfields"></div>
+<details><summary>Workload &amp; overhead</summary><div id="work"></div><p>The laptop and each remote CPU use the same rate. Extra bytes per row cover a second store or reader path. The quota filter compares total planned bytes with the remaining allowance. The CPU model is warm. Each selected cold GPU requires one transfer. Wasted work extends remote compute time.</p></details>
+<details><summary>Power &amp; optional pricing</summary><div id="power"></div><p>The private pilot charges no usage fee. Hypothetical prices apply to remote worker time and traffic only. Verifier energy is included in total Wh.</p></details>
+<details><summary>Fleet assumptions</summary><div id="network"></div><p>The fleet illustration uses a fixed target of at least four GPUs and one CPU, independent of the worker counts above. It assumes mutually exclusive roles.</p></details>
+<button id="download">Export this scenario as JSON</button>
+</aside>
+<div><div id="error" role="alert" hidden></div><div id="answer">
+<section><div id="headline" class="stat" aria-live="polite"></div><p class="call" id="reason"></p>
+<h2>Elapsed time by plan</h2><div id="bars"></div><div class="legend" id="legend"></div>
+<p class="note" id="explain"></p><details><summary>Inspect every candidate</summary><div class="scroll" tabindex="0"><table><thead><tr><th>Plan</th><th>Cold GPUs</th><th>MB</th><th>Path s</th><th>Work s</th><th>Total s</th><th>Wh</th><th>Power CHF</th><th>Fee CHF*</th></tr></thead><tbody id="candidates"></tbody></table></div><p>* Illustrative future fee only. Avoid double counting electricity paid by hosts. Totals use unrounded values.</p></details>
+</section>
+<section><h2>Audit cost on a checked plan</h2><div id="assurance" class="stat"></div><p id="auditnote" class="note"></p></section>
+<section><h2>How often is the example fleet ready?</h2><div id="fleet"></div><p class="note">One device per enrolment. Readiness is conditional on no common outage for the first two rows. A ready worker can leave before completion. Hardware counts must already reflect consent, provider eligibility and quarantine.</p>
+<div class="call" id="capacity"></div><p class="note">Each stage can overlap across independent jobs. The slowest shared stage limits steady output. This separate warm-fleet calculation for checked plans ignores quota, cold copies, queues, setup, the common outage and the job’s waste setting. Its efficiency input covers worker losses.</p></section>
+<section><h2>How to read the results</h2><p>Timing assumes perfect proportional splitting, one serialized data path, fixed remote overhead and a single sequential reference check. Both on-host plans skip remote overhead. The checked CPU is a separate candidate. Direct trusted execution accepts the reference output alone. No extra time is added for stragglers, retries, key exchange or storage repair.</p>
+<p>Only compare plans that satisfy privacy, model rights, memory, transfer limits and owner consent. This calculator assumes those checks already passed. It does not grant permission or enforce a deadline.</p>
+<p class="note">The reference CPU and store are at the submitter. Direct trusted execution has no independent audit. Full replay is for qualification, never a production speed claim. Use a 0% sample to reproduce the original fixed-overhead illustration. A full reference check recomputes every row. The 400 MB stress assumption is independent of the proposed 90.4 MB graph. All estimates need confirmation on real devices.</p></section>
+</div></div></div><footer>Resource Mesh &nbsp; / &nbsp; Revision 2.1 &nbsp; / &nbsp; 22 December 2026 &nbsp; / &nbsp; See Model.md for the equations, units and limits.</footer></main>
+<script>
+/* Resource Mesh v2.1 | deterministic scenarios, never telemetry. ES2020, no libraries. */
+const Mesh = (() => {
+  const base = Object.freeze({rows:100000,trusted:1,margin:10,remainingMiB:32768,extraBytesRow:0,cpus:1,gpus:4,cold:0,mbps:80,modelMB:400,bytesRow:2000,
+    cpuRate:20,gpuRate:80,checkRate:20,sample:2,cpuW:55,gpuW:125,clientW:15,checkW:55,
+    setup:10,queue:0,waste:0,price:0.25,cpuCHF:0.03,gpuCHF:0.20,gbCHF:0.10,
+    enrolled:100,ready:5,share:20,outage:10,efficiency:80,verifiers:1});
+  // P(X>=k) for small k. Sum the right tail directly for very small means.
+  function tail(n,p,k) {
+    if (k<=0) return 1;
+    if (n<k || p<=0) return 0;
+    if (p>=1) return 1;
+    let t=Math.exp(n*Math.log1p(-p)),left=0;
+    for(let j=0;j<k;j++){left+=t;t*=((n-j)/(j+1))*(p/(1-p));}
+    if(n*p<k){
+      let right=t;
+      for(let j=k;j<n;j++){t*=((n-j)/(j+1))*(p/(1-p));right+=t;if(t<=right*1e-16)break;}
+      return Math.min(1,right);
+    }
+    return Math.max(0,Math.min(1,1-left));
+  }
+  function availability(a,n=a.enrolled) {
+    const p=a.ready/100,g=p*a.share/100,c=p-g;
+    const any=tail(n,p,5);
+    const excluded=c===1 ? 0 : Math.pow(1-c,n)*tail(n,g/(1-c),4);
+    const shaped= n<5||c<=0||g<=0 ? 0 : Math.max(0,Math.min(any,tail(n,g,4)-excluded));
+    return {n,slots:n*p,gpuSlots:n*g,any,shaped,shared:shaped*(1-a.outage/100)};
+  }
+  function capacity(a,n=a.enrolled) {
+    const {slots,gpuSlots}=availability(a,n);
+    const compute=((slots-gpuSlots)*a.cpuRate+gpuSlots*a.gpuRate)*a.efficiency/100*3600/a.rows;
+    const link=a.mbps/8*1e6*3600/(a.rows*(a.bytesRow+a.extraBytesRow));
+    const checks=Math.ceil(a.rows*a.sample/100);
+    const audit=checks ? a.verifiers*a.checkRate*3600/checks : null;
+    return {compute,link,audit,limit:Math.min(compute,link,audit??Infinity)};
+  }
+  // Local and remote plans are mutually exclusive. Cold GPU copies share the job path.
+  function plan(a,c,g,local=false){
+    if(!local&&c+g===0) return null;
+    const cold=local?0:Math.max(0,g-(a.gpus-a.cold));
+    const rate=local?a.cpuRate:c*a.cpuRate+g*a.gpuRate;
+    const work=a.rows/rate/(local?1:1-a.waste/100);
+    const dataMB=local?0:(a.bytesRow+a.extraBytesRow)*a.rows/1e6+cold*a.modelMB;
+    const wire=dataMB/(a.mbps/8);
+    const auditRows=Math.ceil(a.rows*a.sample/100), audit=auditRows/a.checkRate;
+    const overhead=local?0:a.setup+a.queue;
+    const total=work+wire+audit+overhead;
+    const workerWh=(local?a.cpuW:c*a.cpuW+g*a.gpuW)*work/3600;
+    const clientWh=local?0:a.clientW*total/3600, auditWh=a.checkW*audit/3600;
+    const energy=workerWh+clientWh+auditWh;
+    const electricity=a.price*energy/1000;
+    const fee=local?0:(a.cpuCHF*c+a.gpuCHF*g)*work/3600+dataMB*a.gbCHF/1000;
+    return {kind:local?"local":"remote",eligible:local||dataMB*1e6<=a.remainingMiB*1048576,local,c,g,cold,rate,work,dataMB,wire,auditRows,audit,overhead,total,workerWh,clientWh,auditWh,energy,electricity,fee};
+  }
+  // Trusted direct is an alternative contract, not two executions on one CPU.
+  function direct(a) {
+    const work=a.rows/a.checkRate, energy=work*a.checkW/3600;
+    return {kind:'trusted',eligible:true,local:true,c:0,g:0,cold:0,rate:a.checkRate,work,
+      dataMB:0,wire:0,auditRows:0,audit:0,overhead:0,total:work,workerWh:energy,
+      clientWh:0,auditWh:0,energy,electricity:a.price*energy/1000,fee:0};
+  }
+  function rank(a) {
+    a={...base,...a};
+    const local=plan(a,0,0,true), trusted=a.trusted?direct(a):null;
+    const options=trusted?[trusted,local]:[local];
+    for(let g=0;g<=a.gpus;g++)for(let c=0;c<=a.cpus;c++)if(g+c)options.push(plan(a,c,g));
+    options.sort((x,y)=>x.total-y.total||x.energy-y.energy||x.dataMB-y.dataMB||x.c+x.g-y.c-y.g);
+    const feasible=options.filter(x=>x.eligible);
+    const pool=options.find(x=>!x.local&&x.c===a.cpus&&x.g===a.gpus)||null;
+    const home=feasible.find(x=>x.local);
+    const single=feasible.find(x=>x.local||x.c+x.g===1);
+    const split=feasible.find(x=>x.c+x.g>1);
+    const fastest=feasible[0];
+    const clears=(x,y)=>x&&x.total<y.total&&x.total<=y.total*(1-a.margin/100);
+    // Choose one allowed path. Never substitute a primary for a required independent check.
+    let best=clears(split,single)?split:clears(single,home)?single:home;
+    const replayOnly=a.sample===100&&!trusted;
+    if(a.sample===100)best=trusted;
+    const reason=replayOnly?'qualification_only':a.sample===100?'trusted_instead_of_replay':
+      best!==fastest?'switching_margin':!options.some(x=>x.eligible&&!x.local)?'no_remote_path':'fastest';
+    return {local,trusted,single,pool,fastest,best,reason,options};
+  }
+  function detect(n,s,bad){
+    if (s===0||bad===0) return 0;
+    if(n-s<bad) return 1;
+    let log=0;
+    for(let i=0;i<bad;i++)log+=Math.log1p(-s/(n-i));
+    return -Math.expm1(log);
+  }
+  return {base,rank,plan,capacity,availability,detect};
+})();
+
+const $=id=>document.getElementById(id),n=(x,d=1)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmt=t=>t<60?n(t,2)+' s':t>=3600?Math.floor(Math.round(t)/3600)+'h '+String(Math.floor(Math.round(t)/60)%60).padStart(2,'0')+'m '+String(Math.round(t)%60).padStart(2,'0')+'s':Math.floor(Math.round(t)/60)+'m '+String(Math.round(t)%60).padStart(2,'0')+'s';
+const planName=x=>x.kind==='trusted'?'Trusted direct':x.local?'Checked CPU':[x.c?x.c+' CPU':'',x.g?x.g+' GPU':''].filter(Boolean).join(' + ');
+const group={
+ mainfields:[['rows','Rows',1,1e7,1],['cpus','Available CPUs',0,8,1],['gpus','Available GPUs',0,24,1],['cold','Cold GPUs',0,24,1],['mbps','Shared path · Mbps',0.01,1e5],['modelMB','MB per cold GPU',0,1e6],['sample','Audit sample · %',0,100],['margin','Switch saving · %',0,99],['remainingMiB','Quota left · MiB',0,1e8]],
+ work:[['extraBytesRow','Extra bytes / row',0,1e8,1],['bytesRow','I/O bytes per row',1,1e8,1],['cpuRate','CPU rows/s',0.01,1e7],['gpuRate','GPU rows/s',0.01,1e7],['checkRate','Reference rows/s',0.01,1e7],['setup','Remote setup · s',0,1e6],['queue','Remote queue · s',0,1e6],['waste','Remote waste · %',0,99]],
+ power:[['cpuW','CPU · W',0,1e5],['gpuW','GPU · W',0,1e5],['clientW','Remote client · W',0,1e5],['checkW','Reference · W',0,1e5],['price','CHF per kWh',0,1e4],['cpuCHF','CHF per CPU-h',0,1e4],['gpuCHF','CHF per GPU-h',0,1e4],['gbCHF','CHF per GB',0,1e4]],
+ network:[['enrolled','Enrolled devices',1,1e6,1],['ready','Ready · %',0,100],['share','GPU share · %',0,100],['outage','Common outage · %',0,100],['efficiency','Compute efficiency · %',0,100],['verifiers','Reference CPUs',1,1e4,1]]
+};
+const presets=[['Trial · 3 peers',{gpus:2}],['Illustration · 5 peers',{}],['Tiny job',{rows:100}],['214 rows',{rows:214,trusted:0}],['Cold · 10 Mbps',{cold:4,mbps:10}],['90.4 MB graph',{cold:4,mbps:10,modelMB:90.4}],['Full check',{sample:100}],['Replay required',{sample:100,trusted:0}],['Original example',{sample:0,trusted:0}],['Sharing off',{cpus:0,gpus:0,remainingMiB:2048,mbps:10}]];
+let payload=null;
+for(const [key,rows] of Object.entries(group))for(const [id,label,min,max,step='any'] of rows){
+ $(key).insertAdjacentHTML('beforeend','<label class="label" for="'+id+'">'+label+'<input type="number" inputmode="decimal" required id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'"></label>');
+ $(id).addEventListener('input',()=>{for(const b of $('presets').children)b.setAttribute('aria-pressed','false');update()});
+}
+$('trusted').addEventListener('change',()=>{for(const b of $('presets').children)b.setAttribute('aria-pressed','false');update()});
+function load(i){const a={...Mesh.base,...presets[i][1]};for(const k in a)$(k).value=a[k];Array.from($('presets').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));update()}
+presets.forEach(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>load(i);$('presets').appendChild(b)});$('reset').onclick=()=>load(0);
+const colors=['#2759a9','#078677','#d0782f','#7b58a3'];
+$('legend').innerHTML=['Compute','Data transfer','Setup & queue','Reference check'].map((l,i)=>'<span><i style="background:'+colors[i]+'"></i>'+l+'</span>').join('');
+const stat=(title,value,sub)=>'<div><span>'+title+'</span><b>'+value+'</b><span>'+sub+'</span></div>';
+const bar=(label,value,widths)=>'<div class="barrow"><div class="barlabel"><span>'+label+'</span><b>'+value+'</b></div><div class="meter">'+widths.map((w,i)=>'<i style="width:'+w+'%;background:'+colors[i]+'"></i>').join('')+'</div></div>';
+function invalid(msg){$('error').hidden=false;$('error').textContent=msg;$('answer').hidden=true;$('download').disabled=true;payload=null}
+function update(){
+ const a={trusted:Number($('trusted').value)};
+ for(const [id,label] of Object.values(group).flat()){
+  const el=$(id);if(!el.validity.valid)return invalid('Check '+label+'. Enter '+(el.step==='1'?'a whole number':'a number')+' between '+el.min+' and '+el.max+'.');
+  a[id]=el.valueAsNumber;
+ }
+ if(a.cold>a.gpus)return invalid('Cold GPUs cannot exceed available GPUs. Reduce the cold count or add GPUs.');
+ $('error').hidden=true;$('answer').hidden=false;$('download').disabled=false;
+ const r=Mesh.rank(a),b=r.best||r.fastest,{local:l,pool:p,single:s}=r,f=Mesh.availability(a),cap=Mesh.capacity(a);
+ payload={inputs:a,plans:r,availability:f,capacity:cap};
+ const hold=!r.best, profile=a.sample===100?'Full replay is a qualification measurement. ':'';
+ $('headline').innerHTML=stat(hold?'Production decision':'Recommended plan',hold?'Hold':planName(b),hold?'Independent replay required':fmt(b.total)+(b.kind==='trusted'?' · no audit':' including checks'))+stat(hold?'Qualification only':'Ratio vs best single',hold?'No claim':n(s.total/b.total,2)+'×',hold?'Use the test timings below':'Baseline · '+planName(s))+stat(hold?'Test energy':'Active electricity',n(b.energy,2)+' Wh','CHF '+n(b.electricity,4)+' across hosts');
+ const why={
+  qualification_only:'Trusted substitution is excluded. No production route is proposed. Compare the test runs below.',
+  trusted_instead_of_replay:'The policy permits a single trusted computation. Every checked run would add an entire reference pass.',
+  switching_margin:'The raw minimum is '+planName(r.fastest)+' at '+fmt(r.fastest.total)+'. Switching to more peers requires at least '+n(a.margin,1)+'% lower time than the simpler baseline.',
+  no_remote_path:p?'All remote paths exceed the remaining allowance.':'No remote workers selected.',
+  fastest:p&&!p.eligible?'The full set exceeds the transfer allowance.':p&&b.total<p.total?'This saves '+fmt(p.total-b.total)+' against all peers.':'This plan has the lowest eligible elapsed time.'
+ };
+ $('reason').textContent=profile+why[r.reason]+(hold?'':' Private usage fee CHF 0. '+(b.local?'No worker traffic.':n(b.dataMB,2)+' MB on the shared path.'));
+ const selected=[r.trusted,l,s,p,r.fastest,b].filter((x,i,X)=>x&&X.indexOf(x)===i),max=Math.max(...selected.map(x=>x.total));
+ $('bars').innerHTML=selected.map(x=>bar(planName(x)+(x===r.best?' · selected':!x.eligible?' · over quota':a.sample===100&&x.kind!=='trusted'?' · replay':''),fmt(x.total),[x.work,x.wire,x.overhead,x.audit].map(v=>100*v/max))).join('');
+ $('explain').textContent=(hold?'The fastest qualification run':planName(b))+' uses '+n(b.work,2)+' s of computation, '+n(b.wire,2)+' s of transfer, '+n(b.overhead,2)+' s of overhead and '+n(b.audit,2)+' s of reference checks.';
+ $('candidates').innerHTML=r.options.map(x=>'<tr class="'+(x===r.best?'winner':'')+'">'+[planName(x)+(x.eligible?'':' · over quota'),x.cold,n(x.dataMB,2),n(x.wire),n(x.work),n(x.total,2),n(x.energy,2),n(x.electricity,5),n(x.fee,5)].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+ const k=Math.min(a.rows,100);
+ $('assurance').innerHTML=stat('Sample size',n(l.auditRows,0),'of '+n(a.rows,0)+' rows')+stat('Reference time',fmt(l.audit),n(a.checkRate)+' rows/s')+stat('Detection probability',n(100*Mesh.detect(a.rows,l.auditRows,k),2)+'%',n(k,0)+' incorrect rows');
+ $('auditnote').textContent='Direct trusted output has no independent replay. For a checked plan with this sample, if exactly one row is wrong, the chance of checking it is '+n(100*l.auditRows/a.rows,3)+'%. This assumes a uniform sample without replacement after the output is fixed and a reference that detects every sampled error.';
+ $('fleet').innerHTML='<p class="note">'+n(a.enrolled,0)+' enrolled · '+n(f.slots,2)+' expected ready devices · '+n(f.gpuSlots,2)+' expected ready GPUs</p>'+['Any five workers','Four GPUs and one CPU or more','Same mix with common outage'].map((t,i)=>{const w=[f.any,f.shaped,f.shared][i]*100;return bar(t,n(w,2)+'%',Array(i).fill(0).concat(w))}).join('');
+ $('capacity').textContent='Warm capacity ceiling of '+n(cap.limit,2)+' jobs/h. Compute supports '+n(cap.compute,2)+', the common link '+n(cap.link,2)+(cap.audit===null?' and the reference stage is off.':', and reference checks '+n(cap.audit,2)+' jobs/h.');
+}
+$('download').onclick=()=>{if(!payload)return;const u=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='mesh-scenario-v2.1.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)};
+load(0);
+</script></body></html>

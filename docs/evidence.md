@@ -1,5 +1,7 @@
 # Reproducible evidence and open gates
 
+This page records prototype evidence only. The [live acceptance ledger](roadmap/gate-ledger.csv) and [slice roadmap](../ROADMAP.md) track what must happen before a physical pilot or release.
+
 **December 2026 • first local milestone.** Tests run on one managed Linux x86-64 machine with Rust 1.100.1 and bundled SQLite 3.55.0. No physical LAN, separate owners, GPU execution, market price or public service was tested.
 
 | Check | Evidence |

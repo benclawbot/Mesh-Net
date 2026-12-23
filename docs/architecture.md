@@ -1,5 +1,7 @@
 # First executable slice • reviewed design v2.1
 
+This file describes the implemented local prototype. For the **target** architecture and delivery sequence, see the [reviewed design](plan/v2.1/Architecture.md) and [build roadmap](../ROADMAP.md).
+
 ## Decision boundaries
 
 The public source contains a clean Rust implementation and synthetic examples, not the user's raw design archive. Phase 0 builds measurements and attempts to reject unnecessary distribution. Phase 1a isolates a tiny, local fixture. No HTTP endpoint or LAN enrollment exists in this revision.

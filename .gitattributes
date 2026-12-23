@@ -1,0 +1,3 @@
+# Preserve authoritative package bytes even on clients with automatic line-ending conversion.
+# Historical source uses Markdown hard breaks/trailing blank lines intentionally.
+docs/plan/v2.1/** -text whitespace=-trailing-space
